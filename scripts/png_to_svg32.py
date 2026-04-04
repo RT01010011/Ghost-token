@@ -1,35 +1,35 @@
-"""Build 32x32 SVG wrapping PNG (raster-in-SVG) for BaseScan token logo field."""
-import base64
-import io
+"""Build 32x32 SVG wrapper for BaseScan — references PNG on GitHub raw (HTTPS).
+
+Chromium/Edge often fail to paint data: URIs inside <svg><image> when you open the
+.svg URL in the tab. An external https://raw.githubusercontent.com/.../file.png
+reference usually displays correctly. BaseScan typically follows the <image> href.
+"""
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "assets" / "ghost-token-logo-64x64.png"
 OUT = ROOT / "assets" / "ghost-token-logo-32x32.svg"
+
+# Must match the file committed on main (same repo).
+PNG_RAW_URL = (
+    "https://raw.githubusercontent.com/RT01010011/Ghost-token/main/"
+    "assets/ghost-token-logo-64x64.png"
+)
 
 
 def main() -> None:
-    if not SRC.is_file():
-        print("Missing:", SRC, file=sys.stderr)
+    png = ROOT / "assets" / "ghost-token-logo-64x64.png"
+    if not png.is_file():
+        print("Missing:", png, file=sys.stderr)
         sys.exit(1)
-    img = Image.open(SRC).convert("RGBA")
-    img = img.resize((32, 32), Image.Resampling.LANCZOS)
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    b64 = base64.standard_b64encode(buf.getvalue()).decode("ascii")
-    data_uri = f"data:image/png;base64,{b64}"
-    # Use both href (SVG2) and xlink:href — some Chromium builds only paint <image> with href.
-    # foreignObject is often blocked or empty on raw.githubusercontent.com in the address bar.
+
     svg = f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="GHOST token logo">
-  <image width="32" height="32" preserveAspectRatio="xMidYMid meet" href="{data_uri}" xlink:href="{data_uri}"/>
+  <image width="32" height="32" preserveAspectRatio="xMidYMid meet" href="{PNG_RAW_URL}" xlink:href="{PNG_RAW_URL}"/>
 </svg>
 '''
     OUT.write_text(svg, encoding="utf-8")
-    print("Wrote", OUT, OUT.stat().st_size, "bytes")
+    print("Wrote", OUT, OUT.stat().st_size, "bytes (external PNG:", PNG_RAW_URL, ")")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ Le logo **n’est pas** stocké dans le contrat ERC-20. Il faut le déclarer sur
 |---------|------|
 | `assets/ghost_logo.ico` | Logo source (**ICO**, ~500×500, RGBA) — **version publiée sur GitHub** ; utilisé aussi par l’app Electron (`main.js`). |
 | `assets/ghost-token-logo-64x64.png` | Export **64×64** pour wallets / affichages ; régénérer après chaque changement du `.ico` (voir ci-dessous). |
-| `assets/ghost-token-logo-32x32.svg` | **SVG 32×32** pour le formulaire BaseScan (*Token Update* — champ obligatoire SVG). Généré depuis le PNG 64×64 via `scripts/png_to_svg32.py` (PNG embarqué en base64 dans le SVG). |
+| `assets/ghost-token-logo-32x32.svg` | **SVG 32×32** pour le formulaire BaseScan (*Token Update* — champ obligatoire SVG). Généré via `scripts/png_to_svg32.py` : le SVG référence en **HTTPS** le `ghost-token-logo-64x64.png` sur **raw.githubusercontent.com** (affichage fiable dans Chrome/Edge ; les `data:` dans `<image>` échouent souvent dans la barre d’adresse). |
 
 Copie de travail possible : `docs/assets/` (même fichiers) pour génération locale ; la **référence pour le dépôt [Ghost-token](https://github.com/RT01010011/Ghost-token)** est le dossier racine **`assets/`**.
 
