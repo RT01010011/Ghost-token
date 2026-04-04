@@ -20,15 +20,12 @@ def main() -> None:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     b64 = base64.standard_b64encode(buf.getvalue()).decode("ascii")
-    # Chromium/Edge often show a broken icon for <svg><image xlink:href="data:..."> when the
-    # SVG is opened as a top-level document. foreignObject + HTML <img> renders reliably.
+    data_uri = f"data:image/png;base64,{b64}"
+    # Use both href (SVG2) and xlink:href — some Chromium builds only paint <image> with href.
+    # foreignObject is often blocked or empty on raw.githubusercontent.com in the address bar.
     svg = f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="GHOST token logo">
-  <foreignObject width="32" height="32">
-    <div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:0;line-height:0;width:32px;height:32px;">
-      <img src="data:image/png;base64,{b64}" width="32" height="32" alt="" style="display:block;width:32px;height:32px;"/>
-    </div>
-  </foreignObject>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="GHOST token logo">
+  <image width="32" height="32" preserveAspectRatio="xMidYMid meet" href="{data_uri}" xlink:href="{data_uri}"/>
 </svg>
 '''
     OUT.write_text(svg, encoding="utf-8")
