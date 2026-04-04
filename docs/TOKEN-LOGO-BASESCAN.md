@@ -7,7 +7,8 @@ Le logo **n’est pas** stocké dans le contrat ERC-20. Il faut le déclarer sur
 | Fichier | Rôle |
 |---------|------|
 | `assets/ghost_logo.ico` | Logo source (**ICO**, ~500×500, RGBA) — **version publiée sur GitHub** ; utilisé aussi par l’app Electron (`main.js`). |
-| `assets/ghost-token-logo-64x64.png` | Export **64×64** pour **BaseScan** — à committer sur `main` ; régénérer après chaque changement du `.ico` (voir ci-dessous). |
+| `assets/ghost-token-logo-64x64.png` | Export **64×64** pour wallets / affichages ; régénérer après chaque changement du `.ico` (voir ci-dessous). |
+| `assets/ghost-token-logo-32x32.svg` | **SVG 32×32** pour le formulaire BaseScan (*Token Update* — champ obligatoire SVG). Généré depuis le PNG 64×64 via `scripts/png_to_svg32.py` (PNG embarqué en base64 dans le SVG). |
 
 Copie de travail possible : `docs/assets/` (même fichiers) pour génération locale ; la **référence pour le dépôt [Ghost-token](https://github.com/RT01010011/Ghost-token)** est le dossier racine **`assets/`**.
 
@@ -21,15 +22,29 @@ python -c "from PIL import Image; i=Image.open('assets/ghost_logo.ico').convert(
 
 *(Nécessite `pip install pillow` si besoin.)*
 
+### Générer le SVG **32×32** (formulaire BaseScan)
+
+Depuis la racine du dépôt :
+
+```bash
+python scripts/png_to_svg32.py
+```
+
+*(Même prérequis Pillow.)*
+
 ### URL à coller dans le formulaire BaseScan (après `git push` sur `main`)
 
 Dépôt public : **[github.com/RT01010011/Ghost-token](https://github.com/RT01010011/Ghost-token)**.
 
-Lien **raw** direct (vérifie dans le navigateur que l’image s’affiche) :
+**SVG 32×32** (champ *Lien pour télécharger un logo d’icône svg 32x32*) :
+
+**`https://raw.githubusercontent.com/RT01010011/Ghost-token/main/assets/ghost-token-logo-32x32.svg`**
+
+**PNG 64×64** (si un autre champ ou une autre liste accepte le PNG) :
 
 **`https://raw.githubusercontent.com/RT01010011/Ghost-token/main/assets/ghost-token-logo-64x64.png`**
 
-Ce fichier doit exister sur la branche **`main`** ; s’il manque encore sur GitHub, fais un commit + push de `assets/ghost-token-logo-64x64.png`.
+Ces fichiers doivent exister sur la branche **`main`** après commit + push.
 
 > **Note** : un envoi d’image dans le chat peut parfois s’afficher comme un carré noir alors que le fichier local est correct — la source de vérité est le fichier sur disque / GitHub.
 
