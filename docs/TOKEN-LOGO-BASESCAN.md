@@ -8,7 +8,7 @@ Le logo **n’est pas** stocké dans le contrat ERC-20. Il faut le déclarer sur
 |---------|------|
 | `assets/ghost_logo.ico` | Logo source (**ICO**, ~500×500, RGBA) — **version publiée sur GitHub** ; utilisé aussi par l’app Electron (`main.js`). |
 | `assets/ghost-token-logo-64x64.png` | Export **64×64** pour wallets / affichages ; régénérer après chaque changement du `.ico` (voir ci-dessous). |
-| `assets/ghost-token-logo-32x32.svg` | **SVG 32×32** pour le formulaire BaseScan (*Token Update* — champ obligatoire SVG). Généré via `scripts/png_to_svg32.py` : le SVG référence en **HTTPS** le `ghost-token-logo-64x64.png` sur **raw.githubusercontent.com** (affichage fiable dans Chrome/Edge ; les `data:` dans `<image>` échouent souvent dans la barre d’adresse). |
+| `assets/ghost-token-logo-32x32.svg` | **SVG 32×32** pour BaseScan. Généré via `scripts/png_to_svg32.py` : PNG **32×32** embarqué en **data URI** dans `<image>`. Sur **`raw.githubusercontent.com`**, Chrome/Edge affichent souvent une **icône cassée** dans l’onglet (CSP / sécurité) : c’est **normal**. Pour **voir** le logo dans le navigateur, déploie le même fichier sur **`https://ghost.ia-optimisation.org/`** (Netlify Drop) et utilise cette URL dans le formulaire BaseScan. |
 
 Copie de travail possible : `docs/assets/` (même fichiers) pour génération locale ; la **référence pour le dépôt [Ghost-token](https://github.com/RT01010011/Ghost-token)** est le dossier racine **`assets/`**.
 
@@ -36,7 +36,13 @@ python scripts/png_to_svg32.py
 
 Dépôt public : **[github.com/RT01010011/Ghost-token](https://github.com/RT01010011/Ghost-token)**.
 
-**SVG 32×32** (champ *Lien pour télécharger un logo d’icône svg 32x32*) :
+**SVG 32×32** — URL **recommandée** (s’affiche correctement dans le navigateur après déploiement) :
+
+**`https://ghost.ia-optimisation.org/ghost-token-logo-32x32.svg`**
+
+*(Même fichier que dans le dépôt : copie `assets/ghost-token-logo-32x32.svg` à la **racine** du dossier que tu glisses sur Netlify, avec `index.html`.)*
+
+**Alternative** (GitHub raw — OK pour téléchargement / robots, souvent **cassé** à l’affichage dans Chrome) :
 
 **`https://raw.githubusercontent.com/RT01010011/Ghost-token/main/assets/ghost-token-logo-32x32.svg`**
 
